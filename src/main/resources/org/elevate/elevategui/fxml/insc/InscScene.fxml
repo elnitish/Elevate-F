@@ -1,12 +1,91 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.control.Label?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import java.net.URL?>
 
-<AnchorPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" prefWidth="800.0" prefHeight="600.0">
-  <children>
-    <Label text="INSC Scene" layoutX="20.0" layoutY="20.0" />
-  </children>
-  <!-- Placeholder scene for INSC -->
-</AnchorPane>
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.elevate.elevategui.insc.InscController"
+            prefWidth="1200.0" prefHeight="800.0">
+  <stylesheets>
+    <URL value="@../../css/styles.css" />
+  </stylesheets>
+  <left>
+    <fx:include source="../common/LeftSidebar.fxml" />
+  </left>
+  <top>
+    <fx:include source="../common/TopNavbar.fxml" />
+  </top>
+  <center>
+    <ScrollPane fitToWidth="true" fitToHeight="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" styleClass="page-root">
+      <content>
+        <VBox spacing="16.0">
+          <padding>
+            <Insets top="16.0" right="16.0" bottom="16.0" left="16.0" />
+          </padding>
+          <children>
+            <!-- Page Title -->
+            <Label text="Inventory and Supply Chain" styleClass="page-title"/>
+
+            <!-- Metrics Row -->
+            <HBox spacing="16.0">
+              <children>
+                <VBox spacing="6.0" styleClass="stat-card" HBox.hgrow="ALWAYS">
+                  <children>
+                    <Label text="Total Products" styleClass="stat-label" />
+                    <Label fx:id="totalProductsValueLabel" text="1,250" styleClass="stat-value" />
+                  </children>
+                </VBox>
+                <VBox spacing="6.0" styleClass="stat-card" HBox.hgrow="ALWAYS">
+                  <children>
+                    <Label text="Total Suppliers" styleClass="stat-label" />
+                    <Label fx:id="totalSuppliersValueLabel" text="35" styleClass="stat-value" />
+                  </children>
+                </VBox>
+                <VBox spacing="6.0" styleClass="stat-card" HBox.hgrow="ALWAYS">
+                  <children>
+                    <Label text="Total Categories" styleClass="stat-label" />
+                    <Label fx:id="totalCategoriesValueLabel" text="12" styleClass="stat-value" />
+                  </children>
+                </VBox>
+              </children>
+            </HBox>
+
+            <!-- Service Buttons Row -->
+            <HBox spacing="16.0">
+              <children>
+                <Button fx:id="productMgmtButton" text="Product Management Services" styleClass="service-btn" HBox.hgrow="ALWAYS" />
+                <Button fx:id="categoryMgmtButton" text="Category Management Services" styleClass="service-btn" HBox.hgrow="ALWAYS" />
+                <Button fx:id="supplierMgmtButton" text="Supplier Management Services" styleClass="service-btn" HBox.hgrow="ALWAYS" />
+              </children>
+            </HBox>
+
+            <!-- Purchase Orders Card -->
+            <VBox spacing="12.0" styleClass="card">
+              <children>
+                <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="section-header">
+                  <children>
+                    <Label text="Purchase Orders" styleClass="section-title" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Button fx:id="createPurchaseOrderButton" text="Create Purchase Order" styleClass="primary-btn" />
+                  </children>
+                </HBox>
+                <TableView fx:id="purchaseOrdersTable" prefHeight="420.0" styleClass="elevate-table">
+                  <columns>
+                    <TableColumn fx:id="poIdCol" text="ID" prefWidth="220.0" />
+                    <TableColumn fx:id="poSupplierIdCol" text="SUPPLIER ID" prefWidth="240.0" />
+                    <TableColumn fx:id="poDateCol" text="DATE" prefWidth="240.0" />
+                    <TableColumn fx:id="poStatusCol" text="STATUS" prefWidth="240.0" />
+                  </columns>
+                </TableView>
+              </children>
+            </VBox>
+          </children>
+        </VBox>
+      </content>
+    </ScrollPane>
+  </center>
+</BorderPane>
 
 

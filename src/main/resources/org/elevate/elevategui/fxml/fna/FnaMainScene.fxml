@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<?import java.net.URL?>
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            prefWidth="1200.0" prefHeight="800.0"
+            fx:controller="org.elevate.elevategui.fna.FnaMainController">
+    <stylesheets>
+        <URL value="@../../css/styles.css" />
+    </stylesheets>
+  <left>
+    <fx:include source="../common/LeftSidebar.fxml" />
+  </left>
+  <top>
+    <fx:include source="../common/TopNavbar.fxml" />
+  </top>
+  <center>
+    <ScrollPane fitToWidth="true" fitToHeight="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" styleClass="page-root">
+      <content>
+        <VBox spacing="16.0">
+          <padding>
+            <Insets top="16.0" right="16.0" bottom="16.0" left="16.0" />
+          </padding>
+          <children>
+            <!-- Page Title -->
+            <Label text="Finance &amp; Accounting" styleClass="page-title"/>
+
+            <!-- Invoices Card -->
+            <VBox spacing="12.0" styleClass="card">
+              <children>
+                <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="section-header">
+                  <children>
+                    <Button fx:id="createInvoiceButton" text="Create Invoice" styleClass="primary-btn" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <TextField fx:id="invoiceSearchField" promptText="Search by ID or Status" styleClass="search-input" />
+                  </children>
+                </HBox>
+                <TableView fx:id="invoicesTable" prefHeight="360.0" styleClass="elevate-table">
+                  <columns>
+                    <TableColumn fx:id="invoiceIdCol" text="INVOICE ID" prefWidth="140.0" />
+                    <TableColumn fx:id="invoiceNameCol" text="NAME" prefWidth="220.0" />
+                    <TableColumn fx:id="invoiceStatusCol" text="STATUS" prefWidth="140.0" />
+                    <TableColumn fx:id="invoiceTotalCol" text="TOTAL AMOUNT" prefWidth="160.0" />
+                    <TableColumn fx:id="invoiceRemainingCol" text="REMAINING AMOUNT" prefWidth="180.0" />
+                    <TableColumn fx:id="invoiceDateCol" text="DATE" prefWidth="160.0" />
+                  </columns>
+                </TableView>
+              </children>
+            </VBox>
+
+            <!-- Payments Card -->
+            <VBox spacing="12.0" styleClass="card">
+              <children>
+                <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="section-header">
+                  <children>
+                    <Button fx:id="createPaymentButton" text="Create Payment" styleClass="primary-btn" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <TextField fx:id="paymentSearchField" promptText="Search payments..." styleClass="search-input" />
+                  </children>
+                </HBox>
+                <TableView fx:id="paymentsTable" prefHeight="300.0" styleClass="elevate-table">
+                  <columns>
+                    <TableColumn fx:id="paymentIdCol" text="ID" prefWidth="120.0" />
+                    <TableColumn fx:id="paymentInvoiceIdCol" text="INVOICE ID" prefWidth="160.0" />
+                    <TableColumn fx:id="paymentAmountCol" text="AMOUNT" prefWidth="140.0" />
+                    <TableColumn fx:id="paymentDateCol" text="DATE" prefWidth="160.0" />
+                    <TableColumn fx:id="paymentMethodCol" text="METHOD" prefWidth="200.0" />
+                  </columns>
+                </TableView>
+              </children>
+            </VBox>
+          </children>
+        </VBox>
+      </content>
+    </ScrollPane>
+  </center>
+</BorderPane>

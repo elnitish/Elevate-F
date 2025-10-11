@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="768.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.elevate.elevategui.auth.LoginController">
+            <stylesheets>
+                        <URL value="@../../css/styles.css" />
+            </stylesheets>
+
+            <children>
+                        <HBox spacing="0" styleClass="login-root" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                    <children>
+                                                <!-- Left: Sign In form -->
+                                                <StackPane HBox.hgrow="ALWAYS">
+                                                            <children>
+                                                                        <VBox alignment="CENTER_LEFT" maxWidth="520" spacing="16" styleClass="login-left" StackPane.alignment="CENTER_LEFT">
+                                                                                    <children>
+                                                                                                <Label styleClass="form-title" text="Sign In" />
+                                                                                                <Label styleClass="form-subtitle" text="to continue to ELEVATE">
+                           <font>
+                              <Font size="18.0" />
+                           </font></Label>
+                                                                                                <TextField fx:id="tenantIdField" promptText="Tenant ID" styleClass="input-field" />
+                                                                                                <TextField fx:id="usernameField" promptText="Username" styleClass="input-field" />
+                                                                                                <PasswordField fx:id="passwordField" promptText="Password" styleClass="input-field" />
+                                                                                                <Button fx:id="loginButton" onAction="#onLogin" styleClass="login-button" text="Login" />
+                                                                                    </children>
+                                                                        </VBox>
+                                                            </children>
+                                                </StackPane>
+
+                                                <!-- Right: Brand area -->
+                                                <StackPane HBox.hgrow="ALWAYS">
+                                                            <children>
+                                                                        <VBox fx:id="brandBox" alignment="CENTER" opacity="0.0" spacing="8" styleClass="login-right" StackPane.alignment="CENTER">
+                                                                                    <children>
+                                                                                                <Label styleClass="brand-name" text="ELEVATE" />
+                                                                                                <Label styleClass="brand-title" text="Simplify And Streamline" />
+                                                                                                <Label styleClass="brand-title" text="Your Business Process" />
+                                                                                                <Label styleClass="brand-subtitle" text="DESIGNED AND DEVELOPED BY ELNITISH" />
+                                                                                    </children>
+                                                                        </VBox>
+                                                            </children>
+                                                </StackPane>
+                                    </children>
+                        </HBox>
+            </children>
+</AnchorPane>

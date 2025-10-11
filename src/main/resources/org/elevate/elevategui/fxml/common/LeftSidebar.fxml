@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import java.net.URL?>
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.elevate.elevategui.common.fxmlcontrollers.LeftSidebarController"
+            prefHeight="400.0" prefWidth="240.0">
+            <stylesheets>
+                        <URL value="@../../css/styles.css" />
+            </stylesheets>
+
+            <children>
+                        <VBox fx:id="container" spacing="8.0" fillWidth="true" styleClass="sidebar"
+                              AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0" prefWidth="240.0">
+                                    <children>
+
+                                                <Button fx:id="dashboardButton" text="Dashboard" styleClass="nav-button"/>
+                                        <Separator/>
+                                                <Button fx:id="fnaButton" text="Finance &amp; Accounting" styleClass="nav-button"/>
+                                        <Separator/>
+                                                <Button fx:id="inscButton" text="Inventory &amp; Supply Chain" styleClass="nav-button"/>
+                                        <Separator/>
+                                                <Button fx:id="crmButton" text="CRM" styleClass="nav-button"/>
+                                        <Separator/>
+                                                <Button fx:id="hrButton" text="HR" styleClass="nav-button"/>
+                                        <Separator/>
+                                                <Button fx:id="settingsButton" text="Settings" styleClass="nav-button"/>
+                                        <Separator/>
+                                    </children>
+                        </VBox>
+            </children>
+
+</AnchorPane>

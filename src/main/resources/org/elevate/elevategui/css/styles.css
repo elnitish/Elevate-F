@@ -1,0 +1,293 @@
+/* Top Navbar Styles - sky blue theme */
+.topnav {
+    -fx-background-color: #e3e1e1; /* sky blue gradient */
+    -fx-padding: 0px 50px 0px 50px;
+    -fx-border-color: black;   /* same color as background */
+    -fx-border-width: 0.5;           /* subtle thin border */
+    -fx-border-style: solid;
+}
+
+
+.brand {
+  -fx-text-fill: black; /* dark blue for contrast on sky blue */
+  -fx-letter-spacing: 1.2px;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+}
+
+.tenant {
+  -fx-font-size: 20px;
+  -fx-font-weight: bold;
+  -fx-text-fill: black; /* dark blue for contrast on sky blue */
+}
+
+.search-field {
+  -fx-background-color: rgba(255,255,255,0.8); /* white background for sky blue theme */
+  -fx-text-fill: black; /* dark blue text */
+  -fx-prompt-text-fill: black; /* dark blue placeholder */
+  -fx-background-insets: 0;
+  -fx-background-radius: 8;
+  -fx-border-color: rgba(30, 58, 138, 0.3);
+  -fx-border-radius: 8;
+  -fx-padding: 6 10 6 10;
+  -fx-min-width: 200;
+}
+
+.search-field:focused {
+  -fx-background-color: rgba(255,255,255,0.95);
+  -fx-border-color: rgba(30, 58, 138, 0.6);
+}
+
+.user-btn, .logout-btn {
+  -fx-background-color: rgba(255,255,255,0.8); /* white background for sky blue theme */
+  -fx-text-fill: rgba(30, 58, 138, 0.9); /* dark blue text */
+  -fx-font-weight: bold;
+  -fx-background-radius: 8;
+  -fx-padding: 6 12 6 12;
+  -fx-border-color: rgba(30, 58, 138, 0.3);
+  -fx-border-radius: 8;
+}
+
+.user-btn:hover, .logout-btn:hover {
+  -fx-background-color: rgba(255,255,255,0.95);
+  -fx-text-fill: rgba(30, 58, 138, 1.0);
+}
+
+.logout-btn {
+  -fx-background-color: rgba(239, 68, 68, 0.8); /* red background for logout button */
+  -fx-text-fill: white; /* white text on red background */
+  -fx-border-color: rgba(239, 68, 68, 0.9);
+}
+
+.logout-btn:hover {
+  -fx-background-color: rgba(239, 68, 68, 0.95);
+  -fx-text-fill: white;
+}
+
+
+/* Left Sidebar Styles - sky blue theme */
+.sidebar {
+    -fx-background-color: #e3e1e1; /* sky blue gradient */
+    -fx-padding: 16;
+    -fx-spacing: 8;
+    -fx-color-label-visible: white;/* solid border */
+    -fx-border-color: black;   /* same color as background */
+    -fx-border-width: 0.5;           /* subtle thin border */
+    -fx-border-style: solid;
+    -fx-pref-width: 250px;
+}
+
+
+.sidebar-header {
+  -fx-text-fill: white; /* dark blue for contrast on sky blue */
+  -fx-font-size: 24px;
+  -fx-font-weight: bold;
+  -fx-padding: 4 8 12 8;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: black; /* dark blue for contrast on sky blue */
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 10 12 10 12;
+    -fx-background-radius: 8;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-pref-width: 225px; /* fixed width */
+}
+
+
+.nav-button:hover {
+  -fx-background-color: rgba(30, 58, 138, 0.2); /* darker blue hover for sky blue theme */
+  -fx-text-fill: black; /* full opacity on hover */
+}
+
+.nav-button:focused {
+  -fx-background-color: rgba(30, 58, 138, 0.3);
+  -fx-border-color: rgba(30, 58, 138, 0.6);
+  -fx-border-radius: 8;
+  -fx-text-fill: rgba(30, 58, 138, 1.0);
+}
+
+.nav-button.active {
+  -fx-background-color: rgba(30, 58, 138, 0.4);
+  -fx-border-color: rgba(30, 58, 138, 0.8);
+  -fx-border-radius: 8;
+  -fx-text-fill: rgba(30, 58, 138, 1.0);
+  -fx-border-width: 2;
+}
+
+/* Login Page Styles */
+.login-root {
+  -fx-background-color: #f3f4f6; /* gray-100 */
+}
+
+.login-left {
+  -fx-padding: 80 40 80 80; /* match generous margins on left */
+}
+
+.form-title {
+  -fx-font-size: 36px;
+  -fx-font-weight: 800; /* extra-bold */
+  -fx-text-fill: #0f172a; /* slate-900 */
+}
+
+.form-subtitle {
+  -fx-text-fill: #374151; /* gray-700 */
+  -fx-font-size: 14px;
+  -fx-padding: 0 0 12 0;
+}
+
+.input-field {
+  -fx-background-color: white;
+  -fx-background-insets: 0;
+  -fx-background-radius: 10;
+  -fx-border-color: #e5e7eb; /* gray-200 */
+  -fx-border-radius: 10;
+  -fx-padding: 14 16 14 16;
+  -fx-pref-width: 520;
+}
+
+.input-field:focused {
+  -fx-border-color: #3b82f6; /* blue-500 */
+  -fx-effect: dropshadow(gaussian, rgba(59,130,246,0.25), 10, 0.2, 0, 2);
+}
+
+.login-button {
+  -fx-background-color: #1565c0; /* blue-800 like */
+  -fx-text-fill: white;
+  -fx-font-weight: bold;
+  -fx-background-radius: 10;
+  -fx-padding: 12 16 12 16;
+  -fx-pref-width: 520;
+}
+
+.login-button:hover {
+  -fx-background-color: #1e6fe0; /* hover blue */
+}
+
+.login-right {
+  -fx-padding: 80 80 80 40;
+}
+
+.brand-name{
+    -fx-font-size: 65px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #0f172a; /* slate-900 */
+    -fx-letter-spacing: 4px;
+}
+
+.brand-title {
+  -fx-font-size: 45px;
+  -fx-font-weight: 800;
+  -fx-text-fill: #0f172a; /* slate-900 */
+  -fx-letter-spacing: 2px;
+}
+
+.brand-subtitle {
+  -fx-text-fill: #6b7280; /* gray-500 */
+  -fx-font-size: 25px;
+}
+
+/* FNA Page Styles */
+.page-root {
+  -fx-background-color: F1F5F9FF; /* slate-100 */
+}
+
+.page-title {
+  -fx-font-size: 28px;
+  -fx-font-weight: 800;
+  -fx-text-fill: #0f172a; /* slate-900 */
+}
+
+.card {
+  -fx-background-color: white;
+  -fx-background-radius: 12;
+  -fx-padding: 16;
+  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 14, 0.15, 0, 4);
+  -fx-border-color: #e5e7eb; /* gray-200 */
+  -fx-border-radius: 12;
+}
+
+.section-header {
+  -fx-padding: 4 4 4 4;
+}
+
+.primary-btn {
+  -fx-background-color: #2563eb; /* blue-600 */
+  -fx-text-fill: white;
+  -fx-font-weight: bold;
+  -fx-background-radius: 8;
+  -fx-padding: 8 14 8 14;
+}
+
+.primary-btn:hover { -fx-background-color: #1d4ed8; }
+
+.search-input {
+  -fx-background-color: #f8fafc; /* slate-50 */
+  -fx-background-radius: 8;
+  -fx-border-color: #cbd5e1; /* slate-300 */
+  -fx-border-radius: 8;
+  -fx-padding: 8 12 8 12;
+  -fx-pref-width: 280;
+}
+
+.elevate-table {
+  -fx-background-radius: 8;
+  -fx-border-color: #e5e7eb;
+  -fx-border-radius: 8;
+}
+
+.elevate-table .column-header-background { -fx-background-color: #f8fafc; }
+.elevate-table .column-header, .elevate-table .filler { -fx-size: 40px; }
+.elevate-table .table-row-cell:odd { -fx-background-color: #f9fafb; }
+.elevate-table .table-row-cell:selected { -fx-background-color: #dbeafe; }
+
+.status-pill {
+  -fx-background-radius: 9999; /* full pill */
+  -fx-padding: 2 8 2 8;
+  -fx-font-weight: bold;
+  -fx-font-size: 12px;
+}
+
+.status-paid { -fx-background-color: rgba(34,197,94,0.15); -fx-text-fill: #166534; }
+.status-pending { -fx-background-color: rgba(234,179,8,0.2); -fx-text-fill: #92400e; }
+
+/* INSC Page Styles (shares FNA components) */
+.stat-card {
+  -fx-background-color: white;
+  -fx-background-radius: 12;
+  -fx-padding: 16;
+  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.07), 12, 0.12, 0, 3);
+  -fx-border-color: #e5e7eb;
+  -fx-border-radius: 12;
+}
+
+.stat-label {
+  -fx-text-fill: #64748b; /* slate-500 */
+  -fx-font-size: 12px;
+  -fx-font-weight: bold;
+}
+
+.stat-value {
+  -fx-text-fill: #0f172a; /* slate-900 */
+  -fx-font-size: 32px;
+  -fx-font-weight: 800;
+}
+
+.service-btn {
+  -fx-background-color: #1d4ed8; /* blue-700 */
+  -fx-text-fill: white;
+  -fx-font-weight: bold;
+  -fx-background-radius: 8;
+  -fx-padding: 12 16 12 16;
+  -fx-pref-width: 100%;
+}
+
+.service-btn:hover { -fx-background-color: #1e40af; }
+
+.section-title {
+  -fx-font-size: 16px;
+  -fx-font-weight: 800;
+  -fx-text-fill: #0f172a;
+}
