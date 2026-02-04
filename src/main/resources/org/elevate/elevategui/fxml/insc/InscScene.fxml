@@ -55,7 +55,10 @@
             <!-- Service Buttons Row -->
             <HBox spacing="16.0">
               <children>
-                <Button fx:id="productMgmtButton" text="Product Management Services" styleClass="service-btn" HBox.hgrow="ALWAYS" />
+                <Button fx:id="productMgmtButton" onAction="#renderProductManagementScene"
+                        text="Product Management Services"
+                        styleClass="service-btn"
+                        HBox.hgrow="ALWAYS" />
                 <Button fx:id="categoryMgmtButton" text="Category Management Services" styleClass="service-btn" HBox.hgrow="ALWAYS" />
                 <Button fx:id="supplierMgmtButton" text="Supplier Management Services" styleClass="service-btn" HBox.hgrow="ALWAYS" />
               </children>

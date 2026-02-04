@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<?import java.net.URL?>
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.elevate.elevategui.insc.ProductManagementController"
+            prefHeight="800.0" prefWidth="1200.0"
+            styleClass="page-root">
+    
+    <stylesheets>
+        <URL value="@../../css/styles.css" />
+    </stylesheets>
+    
+    <!-- Top Navigation -->
+    <top>
+        <fx:include source="../common/TopNavbar.fxml" />
+    </top>
+    
+    <!-- Left Sidebar -->
+    <left>
+        <fx:include source="../common/LeftSidebar.fxml" />
+    </left>
+    
+    <!-- Main Content Area -->
+    <center>
+        <VBox spacing="20.0" styleClass="page-root" VBox.vgrow="ALWAYS">
+            <padding>
+                <Insets top="20.0" right="20.0" bottom="20.0" left="20.0" />
+            </padding>
+            
+            <!-- Header Section -->
+            <HBox alignment="CENTER_LEFT" spacing="20.0" HBox.hgrow="ALWAYS">
+                <Label text="Product Management Services" styleClass="page-title" />
+                <Region HBox.hgrow="ALWAYS" />
+                <HBox spacing="12.0">
+                    <Button text="Search Products" onAction="#onSearchProducts" styleClass="search-products-btn" />
+                    <Button text="Create Product" onAction="#onCreateProduct" styleClass="create-product-btn" />
+                </HBox>
+            </HBox>
+            
+            <!-- Product Table -->
+            <TableView fx:id="productTable" styleClass="elevate-table" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="productIdColumn" text="PRODUCT ID" prefWidth="100.0" />
+                    <TableColumn fx:id="nameColumn" text="NAME" prefWidth="200.0" />
+                    <TableColumn fx:id="categoryColumn" text="CATEGORY" prefWidth="120.0" />
+                    <TableColumn fx:id="costPriceColumn" text="COST PRICE" prefWidth="100.0" />
+                    <TableColumn fx:id="sellingPriceColumn" text="SELLING PRICE" prefWidth="120.0" />
+                    <TableColumn fx:id="createdAtColumn" text="CREATED AT" prefWidth="150.0" />
+                    <TableColumn fx:id="descriptionColumn" text="DESCRIPTION" prefWidth="250.0" />
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>

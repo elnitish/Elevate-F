@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<?import java.net.URL?>
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.elevate.elevategui.insc.CreateProductController"
+            prefHeight="800.0" prefWidth="1200.0"
+            styleClass="page-root">
+    
+    <stylesheets>
+        <URL value="@../../css/styles.css" />
+    </stylesheets>
+    
+    <!-- Top Navigation -->
+    <top>
+        <fx:include source="../common/TopNavbar.fxml" />
+    </top>
+    
+    <!-- Left Sidebar -->
+    <left>
+        <fx:include source="../common/LeftSidebar.fxml" />
+    </left>
+    
+    <!-- Main Content Area -->
+    <center>
+        <VBox spacing="30.0" styleClass="page-root">
+            <padding>
+                <Insets top="40.0" right="40.0" bottom="40.0" left="40.0" />
+            </padding>
+            
+            <!-- Title -->
+            <Label text="Create Product" styleClass="form-title" />
+            
+            <!-- Form Container -->
+            <VBox spacing="25.0" styleClass="form-container">
+                <padding>
+                    <Insets top="20.0" right="20.0" bottom="20.0" left="20.0" />
+                </padding>
+                
+                <!-- Product Name Field -->
+                <VBox spacing="8.0">
+                    <Label text="Product Name" styleClass="form-label" />
+                    <TextField fx:id="productNameField" promptText="e.g. Premium T-Shirt" styleClass="form-input" />
+                </VBox>
+                
+                <!-- Category ID Field -->
+                <VBox spacing="8.0">
+                    <Label text="Category ID" styleClass="form-label" />
+                    <TextField fx:id="categoryIdField" promptText="e.g. CAT-001" styleClass="form-input" />
+                </VBox>
+                
+                <!-- Description Field -->
+                <VBox spacing="8.0">
+                    <Label text="Description" styleClass="form-label" />
+                    <TextArea fx:id="descriptionField" promptText="Describe the product details..." styleClass="form-textarea" />
+                </VBox>
+                
+                <!-- Price Fields Row -->
+                <HBox spacing="20.0">
+                    <!-- Cost Price Field -->
+                    <VBox spacing="8.0">
+                        <Label text="Cost Price" styleClass="form-label" />
+                        <TextField fx:id="costPriceField" promptText=" 0.00" styleClass="form-input" />
+                    </VBox>
+                    
+                    <!-- Selling Price Field -->
+                    <VBox spacing="8.0">
+                        <Label text="Selling Price" styleClass="form-label" />
+                        <TextField fx:id="sellingPriceField" promptText=" 0.00" styleClass="form-input" />
+                    </VBox>
+                </HBox>
+                
+                <!-- Submit Button -->
+                <HBox alignment="BOTTOM_RIGHT">
+                    <Button fx:id="submitButton" text="Submit" onAction="#onSubmit" styleClass="submit-btn" />
+                </HBox>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

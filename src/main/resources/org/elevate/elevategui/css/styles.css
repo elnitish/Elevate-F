@@ -281,13 +281,175 @@
   -fx-font-weight: bold;
   -fx-background-radius: 8;
   -fx-padding: 12 16 12 16;
-  -fx-pref-width: 100%;
+  -fx-pref-width: 250px;
 }
 
-.service-btn:hover { -fx-background-color: #1e40af; }
+.service-btn:hover {
+    -fx-background-color: #1e40af;
+}
 
 .section-title {
   -fx-font-size: 16px;
   -fx-font-weight: 800;
   -fx-text-fill: #0f172a;
+}
+
+/* Product Management Specific Styles */
+.search-products-btn {
+  -fx-background-color: #f8fafc; /* light gray background */
+  -fx-text-fill: #374151; /* dark gray text */
+  -fx-font-weight: bold;
+  -fx-background-radius: 8;
+  -fx-border-color: #d1d5db; /* gray border */
+  -fx-border-radius: 8;
+  -fx-padding: 8 16 8 16;
+  -fx-pref-width: 150px;
+}
+
+.search-products-btn:hover {
+  -fx-background-color: #f1f5f9;
+  -fx-border-color: #9ca3af;
+}
+
+.create-product-btn {
+  -fx-background-color: #2563eb; /* blue background */
+  -fx-text-fill: white;
+  -fx-font-weight: bold;
+  -fx-background-radius: 8;
+  -fx-padding: 8 16 8 16;
+  -fx-pref-width: 150px;
+}
+
+.create-product-btn:hover {
+  -fx-background-color: #1d4ed8; /* darker blue on hover */
+}
+
+/* Table styling improvements */
+.elevate-table .table-column {
+  -fx-alignment: CENTER_LEFT;
+}
+
+.elevate-table .table-cell {
+  -fx-padding: 8 12 8 12;
+}
+
+.elevate-table .table-row-cell:odd {
+  -fx-background-color: #f9fafb; /* very light gray for alternating rows */
+}
+
+.elevate-table .table-row-cell:even {
+  -fx-background-color: white;
+}
+
+.elevate-table .table-row-cell:selected {
+  -fx-background-color: #dbeafe; /* light blue for selected row */
+}
+
+.elevate-table .column-header {
+  -fx-background-color: #f8fafc;
+  -fx-font-weight: bold;
+  -fx-text-fill: #374151;
+  -fx-padding: 12 8 12 8;
+}
+
+/* Create Product Form Styles */
+.form-container {
+  -fx-background-color: white;
+  -fx-background-radius: 12;
+  -fx-padding: 30;
+  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 8, 0.1, 0, 2);
+  -fx-border-color: #e5e7eb;
+  -fx-border-radius: 12;
+  -fx-max-width: 600px;
+}
+
+.form-label {
+  -fx-font-size: 14px;
+  -fx-font-weight: 600;
+  -fx-text-fill: #374151; /* gray-700 */
+}
+
+.form-input {
+  -fx-background-color: white;
+  -fx-background-insets: 0;
+  -fx-background-radius: 8;
+  -fx-border-color: #d1d5db; /* gray-300 */
+  -fx-border-radius: 8;
+  -fx-padding: 12 16 12 16;
+  -fx-font-size: 14px;
+  -fx-text-fill: #111827; /* gray-900 */
+  -fx-prompt-text-fill: #9ca3af; /* gray-400 */
+}
+
+.form-input:focused {
+  -fx-border-color: #3b82f6; /* blue-500 */
+  -fx-effect: dropshadow(gaussian, rgba(59,130,246,0.15), 6, 0.1, 0, 1);
+}
+
+.form-textarea {
+  -fx-background-color: white;
+  -fx-background-insets: 0;
+  -fx-background-radius: 8;
+  -fx-border-color: #d1d5db; /* gray-300 */
+  -fx-border-radius: 8;
+  -fx-padding: 12 16 12 16;
+  -fx-font-size: 14px;
+  -fx-text-fill: #111827; /* gray-900 */
+  -fx-prompt-text-fill: #9ca3af; /* gray-400 */
+  -fx-pref-height: 100px;
+  -fx-min-height: 100px;
+  -fx-max-height: 150px;
+}
+
+.form-textarea:focused {
+  -fx-border-color: #3b82f6; /* blue-500 */
+  -fx-effect: dropshadow(gaussian, rgba(59,130,246,0.15), 6, 0.1, 0, 1);
+}
+
+.submit-btn {
+  -fx-background-color: #2563eb; /* blue-600 */
+  -fx-text-fill: white;
+  -fx-font-weight: bold;
+  -fx-font-size: 14px;
+  -fx-background-radius: 8;
+  -fx-padding: 12 24 12 24;
+  -fx-pref-width: 120px;
+}
+
+.submit-btn:hover {
+  -fx-background-color: #1d4ed8; /* blue-700 */
+}
+
+.submit-btn:pressed {
+  -fx-background-color: #1e40af; /* blue-800 */
+}
+
+/* Category Management Specific Styles */
+.search-categories-btn {
+  -fx-background-color: #f8fafc; /* light gray background */
+  -fx-text-fill: #374151; /* dark gray text */
+  -fx-font-weight: bold;
+  -fx-background-radius: 8;
+  -fx-border-color: #d1d5db; /* gray border */
+  -fx-border-radius: 8;
+  -fx-padding: 8 16 8 16;
+  -fx-pref-width: 150px;
+}
+
+.search-categories-btn:hover {
+  -fx-background-color: #f1f5f9;
+  -fx-border-color: #9ca3af;
+}
+
+.create-category-btn {
+  -fx-background-color: #2563eb; /* blue background */
+  -fx-text-fill: white;
+  -fx-font-weight: bold;
+  -fx-background-radius: 8;
+  -fx-padding: 8 16 8 16;
+  -fx-pref-width: 150px;
+}
+
+.create-category-btn:hover {
+  -fx-background-color: #1d4ed8; /* darker blue on hover */
 }

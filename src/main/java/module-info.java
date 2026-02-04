@@ -13,16 +13,19 @@ module org.elevate.elevategui {
     requires java.net.http;
     requires com.fasterxml.jackson.databind;
     requires java.prefs;
+    requires com.fasterxml.jackson.datatype.jsr310;
 
     opens org.elevate.elevategui to javafx.fxml;
     opens org.elevate.elevategui.crm to javafx.fxml;
     opens org.elevate.elevategui.insc to javafx.fxml;
     opens org.elevate.elevategui.fna to javafx.fxml;
     opens org.elevate.elevategui.dashboard to javafx.fxml;
-    exports org.elevate.elevategui;
     opens org.elevate.elevategui.auth to javafx.fxml;
-    exports org.elevate.elevategui.common.fxmlcontrollers;
     opens org.elevate.elevategui.common.fxmlcontrollers to javafx.fxml;
-    exports org.elevate.elevategui.common.backend;
     opens org.elevate.elevategui.common.backend to javafx.fxml;
+    opens org.elevate.elevategui.insc.dtos to com.fasterxml.jackson.databind, javafx.base;
+    exports org.elevate.elevategui;
+
+    exports org.elevate.elevategui.common.fxmlcontrollers;
+    exports org.elevate.elevategui.common.backend;
 }
