@@ -61,8 +61,8 @@ public class CreatePaymentController {
             // Send API request
             CompletableFuture.supplyAsync(() -> {
                 try {
-                    ApiRequest<PaymentReqDTO> request = new ApiRequest<>(paymentRequest, "/payments/createPayment");
-                    ApiResponse<Object> response = httpClient.POST(request, Object.class);
+                    ApiRequest<PaymentReqDTO> request = new ApiRequest<>("/payments/createPayment", paymentRequest);
+                    ApiResponse response = httpClient.POST(request, Object.class);
                     return response;
                 } catch (Exception e) {
                     System.err.println("Error creating payment: " + e.getMessage());

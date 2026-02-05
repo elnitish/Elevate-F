@@ -22,8 +22,8 @@ public class HttpClientController {
 
     public <T> ApiResponse<T> GET(ApiRequest<?> request, Class<T> type) {
         HttpRequest httpRequest = HttpRequest.newBuilder()
-                .uri(URI.create("http://localhost:8080" + request.getPath()))
-                .header("Session-Key", "072cc50c-fb78-4ad0-9b2c-a2c8c0c0b546")
+                .uri(URI.create("http://192.168.1.6:8080" + request.getPath()))
+                .header("X-Session-Token", SessionManager.getSessionKey() != null ? SessionManager.getSessionKey() : "")
                 .GET()
                 .build();
 
@@ -32,8 +32,8 @@ public class HttpClientController {
 
     public <T> ApiResponse<List<T>> GETList(ApiRequest<?> request, Class<T> type) {
         HttpRequest httpRequest = HttpRequest.newBuilder()
-                .uri(URI.create("http://localhost:8080" + request.getPath()))
-                .header("Session-Key", "072cc50c-fb78-4ad0-9b2c-a2c8c0c0b546")
+                .uri(URI.create("http://192.168.1.6:8080" + request.getPath()))
+                .header("X-Session-Token", SessionManager.getSessionKey() != null ? SessionManager.getSessionKey() : "")
                 .GET()
                 .build();
 
@@ -45,8 +45,8 @@ public class HttpClientController {
             String requestBody = objectMapper.writeValueAsString(request.getData());
 
             HttpRequest httpRequest = HttpRequest.newBuilder()
-                    .uri(URI.create("http://localhost:8080" + request.getPath()))
-                    .header("Session-Key", "072cc50c-fb78-4ad0-9b2c-a2c8c0c0b546")
+                    .uri(URI.create("http://192.168.1.6:8080" + request.getPath()))
+                    .header("X-Session-Token", SessionManager.getSessionKey() != null ? SessionManager.getSessionKey() : "")
                     .header("Content-Type", "application/json")
                     .POST(HttpRequest.BodyPublishers.ofString(requestBody))
                     .build();
@@ -62,8 +62,8 @@ public class HttpClientController {
             String requestBody = objectMapper.writeValueAsString(request.getData());
 
             HttpRequest httpRequest = HttpRequest.newBuilder()
-                    .uri(URI.create("http://localhost:8080" + request.getPath()))
-                    .header("Session-Key", SessionManager.getSessionKey())
+                    .uri(URI.create("http://192.168.1.6:8080" + request.getPath()))
+                    .header("X-Session-Token", SessionManager.getSessionKey() != null ? SessionManager.getSessionKey() : "")
                     .header("Content-Type", "application/json")
                     .PUT(HttpRequest.BodyPublishers.ofString(requestBody))
                     .build();
@@ -77,8 +77,8 @@ public class HttpClientController {
 
     public <T> ApiResponse<T> DELETE(ApiRequest<?> request, Class<T> type) {
         HttpRequest httpRequest = HttpRequest.newBuilder()
-                .uri(URI.create("http://localhost:8080" + request.getPath()))
-                .header("Session-Key", "072cc50c-fb78-4ad0-9b2c-a2c8c0c0b546")
+                .uri(URI.create("http://192.168.1.6:8080" + request.getPath()))
+                .header("X-Session-Token", SessionManager.getSessionKey() != null ? SessionManager.getSessionKey() : "")
                 .DELETE()
                 .build();
 

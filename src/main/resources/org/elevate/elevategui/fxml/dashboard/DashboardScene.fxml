@@ -1,12 +1,95 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.control.Label?>
 
-<AnchorPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="org.elevate.elevategui.dashboard.DashboardController" prefWidth="1000.0" prefHeight="700.0">
-  <children>
-    <Label text="Dashboard Scene" layoutX="20.0" layoutY="20.0" />
-  </children>
-  <!-- Placeholder scene for Dashboard -->
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.elevate.elevategui.dashboard.DashboardController"
+            stylesheets="@../../css/styles.css"
+            style="-fx-background-color: #f5f5f5;">
+    
+    <!-- Top Navigation Bar -->
+    <VBox style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-width: 0 0 1 0;" 
+          AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0"
+          spacing="0">
+        <HBox spacing="20" style="-fx-alignment: center-left; -fx-padding: 15;">
+            <Label text="ELEVATE Dashboard" style="-fx-font-size: 24; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="logoutButton" text="Logout" style="-fx-padding: 8 15 8 15;"/>
+        </HBox>
+    </VBox>
+    
+    <!-- Main Content -->
+    <ScrollPane AnchorPane.topAnchor="70" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0"
+                style="-fx-fit-to-width: true;" fitToWidth="true">
+        <VBox spacing="20" style="-fx-padding: 20;">
+            
+            <!-- Quick Stats -->
+            <Label text="Quick Statistics" style="-fx-font-size: 18; -fx-font-weight: bold;"/>
+            
+            <GridPane hgap="15" vgap="15">
+                <!-- Total Expenses Tile -->
+                <VBox style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 8; -fx-padding: 20;"
+                      GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <Label text="Total Expenses" style="-fx-font-size: 14; -fx-text-fill: #666;"/>
+                    <Label fx:id="totalExpensesLabel" text="0" style="-fx-font-size: 32; -fx-font-weight: bold; -fx-text-fill: #2563eb;"/>
+                </VBox>
+                
+                <!-- Pending Payrolls Tile -->
+                <VBox style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 8; -fx-padding: 20;"
+                      GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <Label text="Pending Payrolls" style="-fx-font-size: 14; -fx-text-fill: #666;"/>
+                    <Label fx:id="totalPayrollLabel" text="0" style="-fx-font-size: 32; -fx-font-weight: bold; -fx-text-fill: #f59e0b;"/>
+                </VBox>
+                
+                <!-- Pending Leaves Tile -->
+                <VBox style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 8; -fx-padding: 20;"
+                      GridPane.columnIndex="2" GridPane.rowIndex="0">
+                    <Label text="Pending Leaves" style="-fx-font-size: 14; -fx-text-fill: #666;"/>
+                    <Label fx:id="pendingLeavesLabel" text="0" style="-fx-font-size: 32; -fx-font-weight: bold; -fx-text-fill: #10b981;"/>
+                </VBox>
+            </GridPane>
+            
+            <!-- Module Navigation -->
+            <Label text="Modules" style="-fx-font-size: 18; -fx-font-weight: bold;"/>
+            
+            <HBox spacing="15">
+                <!-- Finance Module -->
+                <VBox style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 8; -fx-padding: 20; -fx-min-width: 200; -fx-min-height: 120; -fx-alignment: center;"
+                      HBox.hgrow="ALWAYS">
+                    <Label text="💰 Finance" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+                    <Label text="Manage expenses, invoices, and payroll" style="-fx-font-size: 12; -fx-text-fill: #666; -fx-wrap-text: true;"/>
+                    <Region VBox.vgrow="ALWAYS"/>
+                    <Button fx:id="financeButton" text="Open Finance" style="-fx-padding: 8 15 8 15; -fx-cursor: hand;"/>
+                </VBox>
+                
+                <!-- HR Module -->
+                <VBox style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 8; -fx-padding: 20; -fx-min-width: 200; -fx-min-height: 120; -fx-alignment: center;"
+                      HBox.hgrow="ALWAYS">
+                    <Label text="👥 HR Management" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+                    <Label text="Leaves, performance reviews, and more" style="-fx-font-size: 12; -fx-text-fill: #666; -fx-wrap-text: true;"/>
+                    <Region VBox.vgrow="ALWAYS"/>
+                    <Button fx:id="hrButton" text="Open HR" style="-fx-padding: 8 15 8 15; -fx-cursor: hand;"/>
+                </VBox>
+                
+                <!-- Inventory Module -->
+                <VBox style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 8; -fx-padding: 20; -fx-min-width: 200; -fx-min-height: 120; -fx-alignment: center;"
+                      HBox.hgrow="ALWAYS">
+                    <Label text="📦 Inventory" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+                    <Label text="Products, categories, and stock management" style="-fx-font-size: 12; -fx-text-fill: #666; -fx-wrap-text: true;"/>
+                    <Region VBox.vgrow="ALWAYS"/>
+                    <Button fx:id="inventoryButton" text="Open Inventory" style="-fx-padding: 8 15 8 15; -fx-cursor: hand;"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </ScrollPane>
 </AnchorPane>
 
 

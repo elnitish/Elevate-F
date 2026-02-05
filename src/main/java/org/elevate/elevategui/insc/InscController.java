@@ -69,10 +69,10 @@ public class InscController {
     private void initializePurchaseOrderTable() {
         try {
             // Create API request for fetching purchase orders
-            ApiRequest<Void> request = new ApiRequest<>(null, "/purchaseOrder/getAllPurchaseOrder");
+            ApiRequest<Object> request = new ApiRequest<>("/purchaseOrder/getAllPurchaseOrder", null);
 
             // Make GET request to fetch purchase orders list
-            ApiResponse<Object> response = httpClientController.GET(request, Object.class);
+            ApiResponse response = httpClientController.GET(request, Object.class);
             System.out.println(response.toString());
 
             // Check if response is successful

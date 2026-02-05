@@ -188,8 +188,8 @@ public class CreateInvoiceController {
             // Send API request
             CompletableFuture.supplyAsync(() -> {
                 try {
-                    ApiRequest<InvoiceReqDTO> request = new ApiRequest<>(invoiceRequest, "/finance/createInvoice");
-                    ApiResponse<Object> response = httpClient.POST(request, Object.class);
+                    ApiRequest<InvoiceReqDTO> request = new ApiRequest<>("/finance/createInvoice", invoiceRequest);
+                    ApiResponse response = httpClient.POST(request, Object.class);
                     return response;
                 } catch (Exception e) {
                     System.err.println("Error creating invoice: " + e.getMessage());

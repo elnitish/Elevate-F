@@ -5,7 +5,7 @@ public class ApiRequest<T> {
     T data;
     String path;
 
-    public ApiRequest(T data, String path) {
+    public ApiRequest(String path, T data) {
         this.data = data;
         this.path = path;
     }

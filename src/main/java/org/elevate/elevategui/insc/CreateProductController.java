@@ -63,8 +63,8 @@ public class CreateProductController implements Initializable {
             );
 
             ApiRequest<ProductReqDTO> request = new ApiRequest<>(
-                    product,
-                    "/insc/createProduct"
+                    "/insc/createProduct",
+                    product
             );
 
             ApiResponse<ProductResDTO> response = httpClientController.POST(request, ProductResDTO.class);
